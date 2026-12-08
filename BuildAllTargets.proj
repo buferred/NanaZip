@@ -50,12 +50,6 @@
     <SolutionProjectReference Include="$(SolutionPath)">
       <AdditionalProperties>Configuration=Release;Platform=x64</AdditionalProperties>   
     </SolutionProjectReference>
-    <SolutionProjectReference Include="$(SolutionPath)">
-      <AdditionalProperties>Configuration=Debug;Platform=ARM64</AdditionalProperties>   
-    </SolutionProjectReference>
-    <SolutionProjectReference Include="$(SolutionPath)">
-      <AdditionalProperties>Configuration=Release;Platform=ARM64</AdditionalProperties>   
-    </SolutionProjectReference>
     <PackageProjectReference Include="$(PackageProjectPath)">
       <AdditionalProperties>Configuration=Debug;Platform=x64</AdditionalProperties>
     </PackageProjectReference>
@@ -95,7 +89,7 @@
   </Target>
   <Target Name="Packaging">
     <PropertyGroup>
-      <NanaZipPackagingArchitectures Condition="'$(NanaZipPackagingArchitectures)' == ''">arm64;x64</NanaZipPackagingArchitectures>
+      <NanaZipPackagingArchitectures Condition="'$(NanaZipPackagingArchitectures)' == ''">x64</NanaZipPackagingArchitectures>
       <InputBinariesPath>$(MSBuildThisFileDirectory)Output\Binaries\Release\</InputBinariesPath>
       <OutputBinariesPath>$(MSBuildThisFileDirectory)Output\Binaries\Root\Binaries\</OutputBinariesPath>
       <OutputSymbolsPath>$(MSBuildThisFileDirectory)Output\Binaries\Root\Symbols\</OutputSymbolsPath>
@@ -178,7 +172,6 @@
 
     <ItemGroup>
       <PackagingTool Include="$(InputBinariesPath)NanaZipPackage\x64\NanaZip.Universal.Console.exe" />
-      <PackagingTool Include="$(InputBinariesPath)NanaZipPackage\arm64\NanaZip.Universal.Console.exe" />
       <PackagingTool Remove="@(PackagingTool)" Condition="!Exists('%(PackagingTool.Identity)')" />
     </ItemGroup>
     <Error Condition="'@(PackagingTool)' == ''" Text="Cannot find NanaZip.Universal.Console.exe for packaging." />
