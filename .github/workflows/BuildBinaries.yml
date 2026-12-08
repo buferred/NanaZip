@@ -2,6 +2,8 @@
 
 on:
   push:
+    branches-ignore:
+      - 'custom/stable-7.0.1882.0-x64-only'
     paths-ignore:
       - 'Documents/**'
       - '**/*.md'
